@@ -6,9 +6,9 @@ import models
 
 
 def to_dict(
-    changing_object: object,
+    changing_object: models.Game|models.Module|models.CrewMember
 ) -> dict[str, str | int | list[dict[str, str | int]]]:
-    """Converts the given object into a json-savable dictionary"""
+    """Converts the given object into a json-savable dictionary, differentiataing between the possible Classes"""
     type_of_object: type = type(changing_object)
     dictionary_of_object: dict[str, str | int | list[dict[str, str | int]]] = {}
     if type_of_object == models.CrewMember:
@@ -18,19 +18,19 @@ def to_dict(
             "health": changing_object.health,
             "energy": changing_object.energy,
         }
-    elif type_of_object == models.Module:
+    elif type_of_object == models.Module: #Converts a Module into a dictionary
         dictionary_of_object = {
             "name": changing_object.name,
             "kind": changing_object.kind,
             "level": changing_object.level,
             "production_and_consumption": changing_object.production_and_consumption,
         }
-    elif type_of_object == models.Game:
+    elif type_of_object == models.Game: #Converts a Game into a dictionary
         dictionary_of_object = {
             "day": changing_object.day,
             "resources": changing_object.resources,
-            "crew": [to_dict(member) for member in changing_object.crew],
-            "modules": [to_dict(module) for module in changing_object.modules],
+            "crew": [to_dict(member) for member in changing_object.crew], #Iterates over the Members in the CrewList
+            "modules": [to_dict(module) for module in changing_object.modules], #Iterates over the Modules in the Modulelist
             "event_log": changing_object.event_log,
             "max_days": changing_object.max_days,
         }
